@@ -1,0 +1,33 @@
+Related Work
+Optimization problems are widespread across fields like engineering, finance, logistics, and machine learning. Due to the complexity and high-dimensional nature of many real-world problems, traditional mathematical methods often fail to find global optima efficiently. Metaheuristic algorithms, inspired by nature, social behavior, or physical processes, have become powerful tools for finding near-optimal solutions through stochastic search strategies.
+
+In recent years (2019–2024), research has seen a surge in new nature-inspired algorithms — with over 150 proposed — aiming to enhance performance on various optimization tasks (Source: arXiv:2501.14769v1). Classical examples include Particle Swarm Optimization (PSO), Ant Colony Optimization (ACO), Genetic Algorithms (GA), and Simulated Annealing (SA).
+
+This project leverages two cutting-edge metaheuristics introduced in 2024:
+
+Hippopotamus Optimization (HO) (Nature Scientific Reports, doi:10.1038/s41598-024-54910-3):
+Inspired by the movement and defense strategies of hippos, HO has been applied to problems like power system stabilization, image denoising, and network optimization. Enhanced binary and hybrid versions combining HO with Artificial Neural Networks (ANN) and Extreme Learning Machines (ELM) have shown faster convergence (AIMS NACO; De Gruyter; IOP Conf. Ser.).
+
+Secretary Bird Optimization Algorithm (SBOA) (Springer Artificial Intelligence Review, doi:10.1007/s10462-024-10729-y):
+Based on the hunting and evasion behavior of the secretary bird, SBOA has seen improvements using quantum strategies and hybridizations like HSBO for applications such as Distributed Generation (DG) placement, diabetes classification, and rockburst prediction (MDPI Algorithms; IEEE Xplore; Springer Ambient Intelligence).
+
+Previous Work on Hierarchical Optimization and Parameter Tuning:
+Earlier efforts (2015–2020) used manual tuning and grid search but suffered from slow performance and lack of adaptability (Eiben and Smit). Later meta-optimization methods (2020–2023) employed algorithms like Differential Evolution and PSO for tuning but were often limited in flexibility and computationally expensive (Piotrowski et al., Huang et al.). Hierarchical frameworks (2023–2024) like HRIME-MSP improved structure but often focused on single algorithms like GWO with limited generalizability. Similarly, hybrid methods (2022–2024) like BES-GO combined older techniques but struggled with complexity and unclear contribution analysis.
+
+Advantages of Our Approach:
+Use of State-of-the-Art Algorithms: Unlike previous work relying on older methods, we integrate two recent, high-performance algorithms (HO and SBOA), benefiting from the latest advances.
+
+Complementary Strengths: HO focuses on strong local search, while SBOA provides robust global exploration, creating a balanced and efficient search process.
+
+Dynamic Parameter Tuning: SBOA dynamically adapts HO parameters during optimization, overcoming the rigidity of static tuning used in past research.
+
+Lower Computational Cost: Our hierarchical model is lighter and faster than many traditional hybrid and hierarchical frameworks.
+
+Better Generalizability: Tested across diverse benchmark functions, our method adapts easily to different optimization problems without major modifications.
+
+Faster and More Reliable Convergence: The hierarchical combination reduces risks of premature convergence, ensuring higher solution quality.
+
+Ease of Implementation: Our approach is straightforward and well-documented, making it accessible for both practical deployment and educational use.
+
+In summary, our method addresses key limitations in past hierarchical optimization and parameter tuning research, offering a modern, efficient, and adaptable solution for solving complex optimization problems.
+

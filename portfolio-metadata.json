@@ -1,0 +1,13 @@
+{
+  "repo": "hybrid-optimization-algorithms",
+  "title": "Hybrid Optimization Algorithms",
+  "category": "Optimization-Algorithms",
+  "description": "An optimization research/code project combining Hippopotamus Optimization, Secretary Bird Optimization, hierarchical hybrid methods, GA, PSO, and path optimization notebooks.",
+  "topics": [
+    "optimization",
+    "metaheuristics",
+    "genetic-algorithm",
+    "particle-swarm-optimization",
+    "python"
+  ]
+}
