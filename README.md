@@ -1,66 +1,77 @@
 # Hybrid Optimization Algorithms
 
 ## Overview
-An optimization research/code project combining Hippopotamus Optimization, Secretary Bird Optimization, hierarchical hybrid methods, GA, PSO, and path optimization notebooks.
 
-## Problem Statement
-Modern optimization problems often need hybrid metaheuristics to balance exploration, exploitation, convergence, and path-planning constraints.
+Experimental population-based optimization and coverage-path planning in Python. The repository compares Hippopotamus Optimization (HO), Secretary Bird Optimization (SBOA), hierarchical parameter tuning, genetic algorithms (GA), particle swarm optimization (PSO), and hybrid variants on mathematical objectives and grid/path examples. It is a research prototype, not a validated robotic navigation system.
 
-## Features
-- HO and SBOA Python implementations
-- Hierarchical hybrid optimization
-- Benchmark functions and visualization tools
-- GA and PSO path optimization notebooks
+## Structure
 
-## Tech Stack
-- Python
-- NumPy
-- SciPy
-- Matplotlib
-- Plotly
+- [package/](package/) — reusable HO and SBOA implementations, hierarchical optimizer, benchmark functions and runnable examples; see [package documentation](package/README.md).
+- [notebooks/](notebooks/) — standalone optimization and plotting experiments.
+- [requirements.txt](requirements.txt) — unpinned NumPy, SciPy, pandas, Matplotlib, Plotly, seaborn, scikit-learn and openpyxl.
 
-## Dataset
-- coverage_path_dataset.csv
-- benchmark_dataset_sorted.xlsx
+## Setup
 
-## Models / Algorithms
-- Hippopotamus Optimization
-- Secretary Bird Optimization Algorithm
-- Hybrid HOA + SBOA
-- Genetic Algorithm
-- Particle Swarm Optimization
+From the repository root, create an isolated Python environment:
 
-## Results
-The notebooks include convergence plots and benchmark workflows. No final benchmark table was extracted as a verified result.
+```bash
+git clone https://github.com/Rmadanmohamed/hybrid-optimization-algorithms.git
+cd hybrid-optimization-algorithms
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-## Project Structure
-- notebooks/
-  - hippopotamus-optimization-experiment.ipynb
-  - hoa-sboa-coverage-path-optimization.ipynb
-  - hybrid-hoa-sboa-optimization.ipynb
-  - hybrid-path-optimization-ga-pso.ipynb
-  - hybrid-path-optimization-with-plotting.ipynb
-- package/
-  - algorithms/
-  - benchmark/
-  - enhanced_related_work(مختصر).txt
-  - enhanced_related_work.pdf
-  - examples/
-  - README.md
-  - simple_ho.py
+On Windows PowerShell use `.\\.venv\\Scripts\\Activate.ps1` instead of the source command. Use a maintained Python 3 release compatible with the selected packages. No exact runtime version or dependency lock is supplied. No GPU or API credential is needed for the synthetic benchmark examples.
 
-## How to Run
-- `pip install -r requirements.txt`
-- `python examples/hierarchical_example.py`
-- `jupyter notebook notebooks/hybrid-path-optimization-ga-pso.ipynb`
+## Usage
 
-## Screenshots / Demo
-Screenshots or demo media can be added after deployment.
+Run the packaged examples from the repository root:
 
-## Future Improvements
-- Add benchmark result tables
-- Add tests for optimizer boundaries
-- Publish examples for routing/path-planning use cases
+```bash
+cd package
+python -m examples.ho_example
+python -m examples.sboa_example
+python -m examples.hierarchical_example
+```
+
+For notebooks, install the additional interactive runtime, which is not in requirements.txt:
+
+```bash
+python -m pip install notebook
+jupyter notebook notebooks/hybrid-path-optimization-ga-pso.ipynb
+```
+
+Run this from the repository root. The HO notebook imports the local algorithms and benchmark modules, so its Python path must also include package/. Inspect data-loading cells before running other notebooks.
+
+## Algorithms and data
+
+The package accepts a callable objective, dimension and lower/upper bounds. Its benchmark functions include Sphere, Rosenbrock, Rastrigin, Ackley and Griewank. The hierarchical implementation uses SBOA to tune HO population size, a1 and a2, followed by HO minimization. The notebooks also contain GA/PSO comparisons and hybrid switching logic. Some plotting cells generate synthetic trajectories rather than measured optimizer results.
+
+The notebook data references include coverage_path_dataset.csv and benchmark_dataset_sorted.xlsx; neither is tracked. Supply appropriately licensed local copies and adjust paths before running data-dependent cells. Synthetic benchmark examples do not require these files.
+
+## Configuration
+
+No environment variables are required by the inspected package. Optimization settings are arguments or notebook variables.
+
+## Evaluation and testing
+
+Inspect the best objective value, solution vector and convergence curves. Lower is better for the minimization examples. Compare algorithms under identical bounds, evaluation budgets and multiple controlled random seeds. The examples create plots under package/results/. No dedicated automated test suite or verified benchmark results table was identified. The examples were inspected but not executed. No claimed superiority or real-world robotics performance has been verified.
+
+## Visuals and demo
+
+Convergence and path plots can be generated by the notebooks and examples. No independently verified live deployment or tracked standalone screenshot was identified.
+
+## Limitations
+
+Stochastic results vary; several experiments use illustrative data, and dataset-dependent workflows require external files. Validate path feasibility, collision avoidance and evaluation fairness before robotics use. See [related work](package/enhanced_related_work.pdf) for background, not proof of this implementation's performance.
+
+## License
+
+See [LICENSE](LICENSE).
 
 ## Author
-Ramadan Mohamed Hassan
+
+Ramadan Mohamed Hassan — AI Engineer | AI Researcher | AI Automation | LLM & RAG Systems | Machine Learning
+
+[Portfolio](https://ramadan-ai-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/ramadan-mohamed-89085a366/) · [GitHub](https://github.com/Rmadanmohamed) · [Email](mailto:ramadanmohameddd3@gmail.com)
