@@ -1,66 +1,76 @@
-# مشروع تحسين باستخدام خوارزميتين حديثتين
+# HO / SBOA Hierarchical Optimization Package
 
-هذا المشروع يستخدم خوارزميتين حديثتين للتحسين (Optimization) من آخر ثلاث سنوات:
+## Overview
 
-1. خوارزمية تحسين فرس النهر (Hippopotamus Optimization - HO) - نُشرت في فبراير 2024
-2. خوارزمية تحسين طائر السكرتير (Secretary Bird Optimization Algorithm - SBOA) - نُشرت في أبريل 2024
+A reusable source directory implementing bounded continuous minimization with Hippopotamus Optimization (HO), Secretary Bird Optimization (SBOA), and a hierarchical method where SBOA tunes HO parameters. Designed for educational benchmarking and research experimentation.
 
-يتم استخدام خوارزمية SBOA لتحسين معلمات خوارزمية HO للحصول على نتائج أفضل.
+## Architecture
 
-## هيكل المشروع
-
-```
-optimization_project/
-├── README.md
-├── algorithms/
-│   ├── __init__.py
-│   ├── ho.py                  # تنفيذ خوارزمية تحسين فرس النهر
-│   ├── sboa.py                # تنفيذ خوارزمية تحسين طائر السكرتير
-│   └── hierarchical.py        # تنفيذ النهج الهرمي لتحسين HO باستخدام SBOA
-├── benchmark/
-│   ├── __init__.py
-│   ├── functions.py           # دوال معيارية للاختبار
-│   └── visualization.py       # أدوات تصور النتائج
-├── examples/
-│   ├── ho_example.py          # مثال على استخدام HO
-│   ├── sboa_example.py        # مثال على استخدام SBOA
-│   └── hierarchical_example.py # مثال على النهج الهرمي
-└── main.py                    # النقطة الرئيسية لتشغيل المشروع
+```mermaid
+flowchart TD
+    A[Objective and search bounds] --> B[SBOA parameter search]
+    B --> C[HO trial fitness]
+    C --> B
+    B --> D[Selected HO parameters]
+    D --> E[Final HO optimization]
+    E --> F[Best position and fitness]
 ```
 
-## المتطلبات
+- algorithms/ho.py — HippopotamusOptimization.
+- algorithms/sboa.py — SecretaryBirdOptimization.
+- algorithms/hierarchical.py — HierarchicalOptimization.
+- benchmark/functions.py — Sphere, Rosenbrock, Rastrigin, Ackley, Griewank and search bounds.
+- benchmark/visualization.py — plotting helpers.
+- examples/ — three runnable examples.
+- simple_ho.py — standalone illustrative script.
 
-- Python 3.8+
-- NumPy
-- Matplotlib
-- SciPy
+There is no tracked main.py or installable package manifest.
 
-## كيفية الاستخدام
+## Prerequisites and technology
 
-1. قم بتثبيت المتطلبات:
+Python 3 (previous documentation specified 3.8+, but no runtime constraint is enforced), NumPy, SciPy and Matplotlib. The repository [requirements](../requirements.txt) are unpinned; compatible versions must be selected locally. CPU execution is sufficient. No external datasets are needed for these mathematical objectives.
+
+## Installation
+
+Clone the [repository](https://github.com/Rmadanmohamed/hybrid-optimization-algorithms), create a virtual environment as described in the [root README](../README.md), install root requirements, then run from the package directory:
+
+```bash
+cd package
+python -m examples.ho_example
+python -m examples.sboa_example
+python -m examples.hierarchical_example
 ```
-pip install numpy matplotlib scipy
+
+## Usage
+
+```python
+from benchmark.functions import test_functions, get_function_bounds
+from algorithms.ho import HippopotamusOptimization
+
+objective = test_functions["sphere"]
+lb, ub = get_function_bounds("sphere", 30)
+optimizer = HippopotamusOptimization(
+    objective_function=objective, dim=30, lb=lb, ub=ub,
+    population_size=30, max_iter=200, a1=2.0, a2=1.0
+)
+result = optimizer.optimize()
+print(result["best_fitness"])
 ```
 
-2. قم بتشغيل المثال الهرمي:
-```
-python examples/hierarchical_example.py
-```
+Run this with package/ on the Python import path. The examples use 30 dimensions; the hierarchical example uses Rastrigin, 200 HO iterations, 20 SBOA iterations and an outer population of 10. It tunes HO population size (10–50), a1 (1–3) and a2 (0.5–2). The examples print the best position and fitness and save convergence plots.
 
-## الخوارزميات
+## Environment and evaluation
 
-### خوارزمية تحسين فرس النهر (HO)
+No application environment variables or credentials are required. The examples are manual validation workflows; no automated tests are included. Run repeated seeded trials and check solution bounds, convergence and known benchmark optima. The source was inspected, but execution and comparative performance were not verified. No screenshot or live demo is available; plots are generated at runtime.
 
-خوارزمية جديدة مستوحاة من الطبيعة تعتمد على سلوك فرس النهر. تستخدم نموذج ثلاثي المراحل يتضمن تحديث المواقع، استراتيجيات الدفاع، وطرق التهرب. حققت أداءً متفوقاً في 115 من أصل 161 وظيفة معيارية.
+## Limitations
 
-### خوارزمية تحسين طائر السكرتير (SBOA)
+These are experimental implementations, not independently validated reference reproductions of the original papers. The related-work documents in this directory provide background. The standalone simple_ho.py uses nested f-string quoting that requires Python 3.12 syntax or a local correction on older versions. No claim of improvement over original algorithms is made without reproducible measurements.
 
-خوارزمية جديدة مستوحاة من سلوك طائر السكرتير في البيئة الطبيعية. تتضمن مرحلة استكشاف تحاكي صيد الثعابين ومرحلة استغلال تمثل الهروب من المفترسات. أظهرت أداءً متميزاً من حيث جودة الحل وسرعة التقارب والاستقرار.
+See the [repository license](../LICENSE).
 
-### النهج الهرمي
+## Author
 
-في هذا المشروع، نستخدم نهجًا هرميًا حيث:
-1. تُستخدم خوارزمية SBOA لتحسين معلمات خوارزمية HO
-2. ثم تُستخدم خوارزمية HO المُحسّنة لحل مشكلة التحسين الأساسية
+Ramadan Mohamed Hassan — AI Engineer | AI Researcher | AI Automation | LLM & RAG Systems | Machine Learning
 
-هذا النهج يجمع بين نقاط القوة في كلتا الخوارزميتين للحصول على نتائج أفضل من استخدام أي منهما بشكل منفرد.
+[Portfolio](https://ramadan-ai-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/ramadan-mohamed-89085a366/) · [GitHub](https://github.com/Rmadanmohamed) · [Email](mailto:ramadanmohameddd3@gmail.com)
